@@ -58,29 +58,6 @@ class Server:
         return {
             "index": index,
             "data": data,
-            "page_size": len(data),
-            "next_index": current if current < total else None
-        }
-    def get_hyper_index(self, index: Optional[int] = None,
-                        page_size: int = 10) -> Dict[str, Any]:
-        """Return a page that stays correct even if rows were deleted."""
-        if index is None:
-            index = 0
-        total = len(self.dataset())
-        assert isinstance(index, int) and 0 <= index < total
-        assert isinstance(page_size, int) and page_size > 0
-
-        indexed = self.indexed_dataset()
-        data = []
-        current = index
-        while len(data) < page_size and current < total:
-            if current in indexed:
-                data.append(indexed[current])
-            current += 1
-
-        return {
-            "index": index,
-            "data": data,
-            "page_size": len(data),
+             "page_size": len(data),
             "next_index": current if current < total else None
         }
