@@ -49,11 +49,14 @@ class Server:
 
         indexed = self.indexed_dataset()
         data = []
-        current = index
+        current = index\
+
+    
         while len(data) < page_size and current < total:
             if current in indexed:
                 data.append(indexed[current])
             current += 1
+
 
         return {
             "index": index,
